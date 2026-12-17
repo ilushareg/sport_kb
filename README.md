@@ -31,13 +31,16 @@ git push origin main
 
 ## Review notes and next improvements
 
-- The app needs no backend and stores only the sound preference locally. There is no workout history or session recovery after a refresh.
+- The app needs no backend and stores the sound preference and Week B exercise choices locally. There is no workout history or session recovery after a refresh.
 - Timer checks use wall-clock deadlines. If the browser suspends execution, the current interval completes when it resumes, but later intervals start then rather than catching up. Keep the page visible for reliable session timing; an explicit background/pause policy is a useful next improvement.
 - Browser checks are still required for mobile layout, keyboard navigation, sound, and screen wake lock. Automated tests use a simulated DOM.
 - The single HTML file is easy to host but mixes exercise data, rendering, styles, and timing. Splitting those responsibilities would help once the program grows.
 
 ## What changed
 
+- Start Monday with pull-ups. Begin with 3 sets of 4 and rest 150 seconds. Allow two clean reps in reserve. Add a single rep to one set after two comfortable sessions, up to 3 sets of 5.
+- Warm up with easy hinges on Thursday, then do 3 sets of up to 10 quick, controlled swings before squats.
+- Week B starts with supported single-leg calf raises. Use the switches on Tuesday and Wednesday to change one movement at a time. Options include a staggered Romanian deadlift, bridge march and partial leg extension dead bug. Choose both sides within each set. The illustrations show the base movements, with captions explaining the variations.
 - Keep three strength days and current set counts, including two squat sets. The previous three-set preference is no longer applied.
 - Wednesday offers an **Outdoor walk done · start core** button; Friday offers the equivalent for mobility. These skip the treadmill only for that session. Starting another session includes the treadmill again.
 - Friday is easy walking and mobility. Both weeks use steady Wednesday walking; intervals are no longer mandatory.

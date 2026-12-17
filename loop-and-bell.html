@@ -153,6 +153,11 @@
     border-bottom:1px solid var(--border);
   }
   .exrow:last-child{border-bottom:none;}
+  .variation-choice{
+    width:100%; padding:11px 14px; background:var(--surface-2); color:var(--text);
+    font:inherit; font-size:13px; font-weight:600; text-align:left; cursor:pointer;
+    border:0; border-bottom:1px solid var(--border);
+  }
   .exrow-icon{
     width:44px; height:44px; border-radius:10px; background:var(--surface-2); flex:none;
     display:flex; align-items:center; justify-content:center; overflow:hidden;
@@ -390,11 +395,32 @@
   EX.deadbug.breathe="Exhale lowering the leg; inhale returning. Keep breathing and avoid holding your breath.";
   EX.deadbug.avoid="Arching your lower back, rushing, or lowering farther than you can control.";
   EX.deadbug.easier="Make the heel tap smaller; stop above the floor if needed.";
-  EX.pullup.cue="Use clean, controlled reps; finish before your form breaks.";
-  EX.pullup.easier="Use foot assistance from a stable step so every rep is controlled. Rest 2–3 minutes between sets.";
+  EX.pullup.cue="Start with 4 clean reps per set. Leave 2 in reserve. After two comfortable sessions, add one rep to one set.";
+  EX.pullup.easier="Rest 150 seconds between sets. If four clean reps feel too hard, do fewer or use light foot support from a stable step.";
+  EX.swing.cue="Warm up with easy hinges first. Drive with your hips. End the set as soon as speed or form drops.";
+  EX.staggered = Object.assign({}, EX.deadlift, {
+    name: "Staggered Romanian Deadlift",
+    cue: "Keep most of your weight on the front foot. Switch legs within each set.",
+    setup: "Start light. Step one foot a short distance back, heel raised. Keep your hips square and hold the bell with both hands.",
+    move: "Soften the front knee and hinge at your hips. Keep the bell close. Stop when you feel the front hamstring stretch, then press through the front foot to stand. Repeat on the other side.",
+    avoid: "Twisting the pelvis, pushing off the back foot or reaching for the floor.",
+    easier: "Use a shorter stance, rehearse without weight or use the regular two-foot deadlift.",
+    reference: "Two-foot hinge shown. Step one foot back for this version."
+  });
+  EX.deadbugreach = Object.assign({}, EX.deadbug, {
+    name: "Dead Bug · Partial Leg Extension",
+    cue: "Arms upright. Reach one heel away, keeping your pelvis still.",
+    move: "Slowly open one knee partway as you reach the heel forward. Stop before your back arches. Return to tabletop, then switch legs.",
+    easier: "Shorten the reach or switch back to bent-knee heel taps.",
+    reference: "Use the starting position shown. Keep both arms upright as you reach one heel away."
+  });
+  EX.glutemarch.referenceArt = EX.hipthrust.illus;
+  EX.glutemarch.reference = "Start in the bridge shown. Alternate small foot lifts with hips level.";
+  EX.calfraisesl.referenceArt = EX.calfraise.illus;
+  EX.calfraisesl.reference = "Use the calf raise shown with a hand on a wall or chair. Lift one foot before raising the other heel.";
   EX.boxsquat.cue="Sit back to a stable chair, touch softly, then stand through your whole feet.";
   EX.boxsquat.easier="Start with bodyweight and a higher seat. Use hand support if helpful. Add the bell only when bodyweight reps are comfortable.";
-  EX.boxsquat.move="Bend your hips and knees together, with knees tracking over toes. Touch the chair softly without dropping or rocking, then stand. After two comfortable weeks, you can choose 3 sets. For a goblet squat, hold the bell securely at your chest.";
+  EX.boxsquat.move="Bend your hips and knees together, with knees tracking over toes. Touch the chair softly without dropping or rocking, then stand. Keep both sets comfortable, with about three good reps left. For a goblet squat, hold the bell securely at your chest.";
   EX.hipthrust.name="Floor Glute Bridge";
   EX.hipthrust.setup="Lie on your back, feet flat and hip-width, knees bent. Keep arms beside you and shoulders relaxed.";
   EX.hipthrust.move="Press through your whole feet and lift until shoulders, hips and knees line up. Pause briefly, then lower. Keep your ribs down and neck relaxed.";
@@ -414,8 +440,16 @@
   "A": [
     {
       "title": "Upper Body Strength",
-      "sub": "Push & pull · finish with 2 good reps available",
+      "sub": "Pull-ups first · start with 4 clean reps per set",
       "ex": [
+        {
+          "id": "pullup",
+          "sets": 3,
+          "type": "reps",
+          "target": "4–5 clean reps",
+          "dur": 0,
+          "rest": 150
+        },
         {
           "id": "pushup",
           "sets": 3,
@@ -431,14 +465,6 @@
           "target": "10–12 / side",
           "dur": 0,
           "rest": 90
-        },
-        {
-          "id": "pullup",
-          "sets": 3,
-          "type": "reps",
-          "target": "3–5 · controlled, use assistance",
-          "dur": 0,
-          "rest": 150
         },
         {
           "id": "press",
@@ -520,8 +546,16 @@
     },
     {
       "title": "Full-Body Strength",
-      "sub": "Legs, hips, push & pull",
+      "sub": "Warm up, then lead with crisp swings",
       "ex": [
+        {
+          "id": "swing",
+          "sets": 3,
+          "type": "reps",
+          "target": "10 crisp swings",
+          "dur": 0,
+          "rest": 90
+        },
         {
           "id": "boxsquat",
           "sets": 2,
@@ -529,14 +563,6 @@
           "target": "8–12 · leave 3 good reps",
           "dur": 0,
           "rest": 120
-        },
-        {
-          "id": "swing",
-          "sets": 3,
-          "type": "reps",
-          "target": "10–15 · crisp technique",
-          "dur": 0,
-          "rest": 90
         },
         {
           "id": "floorpress",
@@ -600,8 +626,16 @@
   "B": [
     {
       "title": "Upper Body Strength",
-      "sub": "Push & pull · finish with 2 good reps available",
+      "sub": "Pull-ups first · start with 4 clean reps per set",
       "ex": [
+        {
+          "id": "pullup",
+          "sets": 3,
+          "type": "reps",
+          "target": "4–5 clean reps",
+          "dur": 0,
+          "rest": 150
+        },
         {
           "id": "pushup",
           "sets": 3,
@@ -617,14 +651,6 @@
           "target": "10–12 / side",
           "dur": 0,
           "rest": 90
-        },
-        {
-          "id": "pullup",
-          "sets": 3,
-          "type": "reps",
-          "target": "3–5 · controlled, use assistance",
-          "dur": 0,
-          "rest": 150
         },
         {
           "id": "press",
@@ -706,8 +732,16 @@
     },
     {
       "title": "Full-Body Strength",
-      "sub": "Legs, hips, push & pull",
+      "sub": "Warm up, then lead with crisp swings",
       "ex": [
+        {
+          "id": "swing",
+          "sets": 3,
+          "type": "reps",
+          "target": "10 crisp swings",
+          "dur": 0,
+          "rest": 90
+        },
         {
           "id": "boxsquat",
           "sets": 2,
@@ -715,14 +749,6 @@
           "target": "8–12 · leave 3 good reps",
           "dur": 0,
           "rest": 120
-        },
-        {
-          "id": "swing",
-          "sets": 3,
-          "type": "reps",
-          "target": "10–15 · crisp technique",
-          "dur": 0,
-          "rest": 90
         },
         {
           "id": "floorpress",
@@ -850,7 +876,23 @@
     set:function(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
   };
   var soundOn = store.get("loopbell.sound", true);
-  // Keep the current squat volume; old preferences must not add workload.
+
+  // Store the chosen exercise ID so a renamed or removed variation falls back safely.
+  function offerVariation(dayIndex, baseId, variantId, target, useByDefault){
+    var item = PROGRAM.B[dayIndex].ex.find(function(entry){ return entry.id === baseId; });
+    item.baseId = baseId;
+    item.options = [
+      {id:baseId, target:item.target},
+      {id:variantId, target:target}
+    ];
+    var saved = store.get("loopbell.weekB." + baseId, null);
+    var choice = item.options.find(function(option){ return option.id === saved; });
+    Object.assign(item, choice || item.options[useByDefault ? 1 : 0]);
+  }
+  offerVariation(1, "calfraise", "calfraisesl", "6–8 / side", true);
+  offerVariation(1, "deadlift", "staggered", "5–6 / side", false);
+  offerVariation(1, "hipthrust", "glutemarch", "6–7 / side", false);
+  offerVariation(2, "deadbug", "deadbugreach", "6–8 / side", false);
 
   /* ============================================================
      6. AUDIO + WAKE LOCK
@@ -924,10 +966,10 @@
   }
   function staticIcon(key){return '<img src="'+artFor(key)+'" alt="" loading="lazy" decoding="async">';}
   function movementGuide(meta,compact){
-    var image=artFor(meta.illus);
+    var image=artFor(meta.referenceArt || meta.illus);
     return '<div class="movement-guide"><div class="section-label">Key positions</div>'+
-      '<figure class="exercise-art"><img src="'+image+'" alt="'+escapeHTML(meta.name+' — illustrated key positions. '+meta.cue)+'" decoding="async">'+
-      (compact?'':'<figcaption>'+escapeHTML(meta.cue)+'</figcaption>')+'</figure>'+
+      '<figure class="exercise-art"><img src="'+image+'" alt="'+escapeHTML(meta.reference || (meta.name+' — illustrated key positions. '+meta.cue))+'" decoding="async">'+
+      (compact && !meta.reference ? '' : '<figcaption>'+escapeHTML(meta.reference || meta.cue)+'</figcaption>')+'</figure>'+
       (compact?'':'<div class="form-checkpoints"><p><strong>Start</strong> '+escapeHTML(meta.setup)+'</p><p><strong>Move</strong> '+escapeHTML(meta.move)+'</p></div>')+'</div>';
   }
   function coachingDetails(meta,positions){return '<div class="coaching">'+(positions===false?'':'<p><strong>Setup</strong> '+escapeHTML(meta.setup)+'</p><p><strong>Move</strong> '+escapeHTML(meta.move)+'</p>')+'<p><strong>Breathe</strong> '+escapeHTML(meta.breathe)+'</p><p><strong>Avoid</strong> '+escapeHTML(meta.avoid)+'</p><p><strong>Make it easier</strong> '+escapeHTML(meta.easier)+'</p></div>';}
@@ -1023,7 +1065,7 @@
     }
     html += '</div>';
 
-    html += '<div class="infobar">&#9432;&nbsp; Three strength days; keep your daily 30–45-minute walks. Outdoor walking counts toward the walking sessions. Keep Friday easy and review recovery before adding workload.</div>';
+    html += '<div class="infobar">&#9432;&nbsp; Three strength days; keep your daily 30–40-minute walks. Outdoor walking counts toward the walking sessions. Keep Friday easy and review recovery before adding workload.</div>';
 
     els.home.innerHTML = html;
   }
@@ -1038,23 +1080,29 @@
 
     if(week!=='R'){
       if(idx===0 || idx===1 || idx===3) html+='<div class="infobar">Warm up: 5–8 minutes of easy walking or marching, then one easy practice set of your first movements. Finish working sets with 2–3 good reps available.</div>';
-      if(idx===0 || idx===1 || idx===3) html+='<div class="card compact"><p class="cue">Keep the current sets; squats stay at 2 sets. Finish with about 2 good reps available (3 for squats). Once every set reaches the top of its range comfortably for two sessions, increase difficulty for one exercise and return to the lower rep target. Keep swings crisp; stop before technique slips. If fatigue builds or performance falls, ease the hardest exercise instead.</p></div>';
+      if(idx===1) html+='<p class="plan-note">Keep two squat sets with three good reps left. If recovery is easy, progress only one exercise at a time.</p>';
+      if(idx===3) html+='<p class="plan-note">Practice easy hip hinges before swinging. Stop a set if speed or control drops. Keep three good reps left on squats.</p>';
       if(idx===2) html+='<div class="infobar">Your outdoor walk can replace this treadmill block: aim for 30 minutes at a pace where you can talk but would struggle to sing. Include an easy start and finish. If that walk is already done, start with core below.</div>';
       if(idx===4) html+='<div class="infobar">Recovery day: keep walking easy and comfortable, then move gently through mobility. Your daily outdoor walk can replace the treadmill block. No extra speed, intervals or volume to chase today.</div>';
-      if(week==='B') html+='<p class="plan-note">Week B keeps the same workload. Progress depends on form and recovery, not the calendar.</p>';
+      if(idx===0) html+='<p class="plan-note">Begin with 4 / 4 / 4 pull-ups. After two comfortable sessions, add one rep to one set at a time, up to 5 / 5 / 5. Keep two clean reps in reserve.</p>';
+      if(week==='B' && (idx===1 || idx===2)) html+='<p class="plan-note">Start with supported calf raises. Try one new variation at a time. For per-side targets, do both sides before resting.</p>';
     }
     html += '<div class="exlist">';
     d.ex.forEach(function(item, i){
       var meta = EX[item.id];
       var setsText = item.type==="time" ? (item.sets+' &times; '+item.target) : (item.sets+' &times; '+item.target);
       html += '<div class="exrow" role="button" tabindex="0" aria-label="Preview '+meta.name+'" data-action="preview" data-i="'+i+'">'+
-        '<div class="exrow-icon">'+staticIcon(meta.illus)+'</div>'+
+        '<div class="exrow-icon">'+staticIcon(meta.referenceArt || meta.illus)+'</div>'+
         '<div class="exrow-body">'+
           '<div class="exrow-name">'+meta.name+'</div>'+
           '<div class="exrow-sub">'+(item.section?item.section+' &middot; ':'')+setsText+' &middot; '+(week==='R'?'transition ':'rest ')+item.rest+'s</div>'+
           
         '</div>'+
       '</div>';
+      if(item.options){
+        var alternative = item.options.find(function(option){ return option.id !== item.id; });
+        html += '<button class="variation-choice" data-action="variation" data-i="'+i+'">Switch to '+escapeHTML(EX[alternative.id].name)+' · '+alternative.target+'</button>';
+      }
     });
     html += '</div>';
     if(week==='R') html += '<div class="warmup-actions"><button class="btn btn-ghost" data-action="reshuffle">Shuffle again</button><button class="btn btn-rest" data-action="startsession">Start 15-minute session</button></div>';
@@ -1262,8 +1310,8 @@
         '<div class="cue"><strong>Leg training:</strong> squat twice weekly, keeping 2 sets of 8–12 and about 3 good reps available. Train through a controlled, comfortable range. No automatic increase in sets.</div>'+
         '<div class="cue"><strong>Warmup &amp; stretch:</strong> the random session starts with easy stepping, adds six mobility movements covering shoulders, trunk, hips and ankles, then finishes with three gentle stretches. It takes 15 minutes with the default transitions and no pauses. Use a comfortable talking pace; avoid bouncing into stretches.</div>'+
         '<div class="cue"><strong>Load &amp; sides:</strong> choose a load you can control; one 12kg bell will not suit every movement. Use less weight for presses if needed and progress lower-body resistance when it becomes easy. Rep targets marked per side include both sides; floor presses also use both sides. Timed side planks have separate left and right holds.</div>'+
-        '<div class="cue"><strong>Progression:</strong> keep the current workload initially. Finish strength sets with about 2 good reps available (3 for squats). After two sessions at the top of every set range with sound form and good recovery, increase difficulty for one exercise and return to the lower rep target. Do not increase sets, reps and walking intensity together. Keep existing rests; rest longer if needed.</div>'+
-        '<div class="cue"><strong>Walking &amp; recovery:</strong> daily 30–45-minute walks count. A 30-minute brisk outdoor walk can replace Wednesday treadmill time; moderate effort means you can talk but would struggle to sing. Friday stays easy: your comfortable outdoor walk can replace treadmill time, followed by mobility. Week B has the same workload. If fatigue builds, performance falls or joint pain returns, reduce training.</div>'+
+        '<div class="cue"><strong>Progression:</strong> keep the current workload initially. Finish strength sets with about 2 good reps available (3 for squats). For pull-ups, start at 4 / 4 / 4 and add one rep to one set after two comfortable sessions, up to 5 / 5 / 5. Keep swings fast and controlled for up to 10 reps. For other exercises, after two sessions at the top of every set range with sound form and good recovery, increase difficulty for one exercise and return to the lower rep target. Do not increase sets, reps and walking intensity together. Keep existing rests; rest longer if needed.</div>'+
+        '<div class="cue"><strong>Walking &amp; recovery:</strong> daily 30–40-minute walks count. A 30-minute brisk outdoor walk can replace Wednesday treadmill time; moderate effort means you can talk but would struggle to sing. Friday stays easy: your comfortable outdoor walk can replace treadmill time, followed by mobility. Week B keeps the set counts. Start with supported single-leg calf raises. Swap one exercise at a time on the Tuesday or Wednesday screen as recovery allows. Choices are saved on this device. If fatigue builds, performance falls or joint pain returns, reduce training.</div>'+
         '<div class="cue"><strong>Weight-loss review:</strong> for two weeks, note comparable morning weights, weekly average weight, a weekly waist measurement, strength performance and recovery after the weekend. If weight and waist stay unchanged for several weeks, review food portions, drinks and snacks before adding hard training. This app does not save these measurements. Persistent unexplained fatigue deserves medical review.</div>'+
         '<div class="cue"><strong>Evidence:</strong> <a href="https://acsm.org/resistance-training-guidelines-update-2026/" target="_blank" rel="noopener noreferrer">ACSM resistance training guidance (2026)</a> supports consistent, individualised training without routinely reaching failure. <a href="https://bmjopensem.bmj.com/content/11/3/e002363" target="_blank" rel="noopener noreferrer">A 2025 systematic review</a> supports resistance exercise to preserve muscle during dietary weight loss. <a href="https://www.cdc.gov/physical-activity-basics/measuring/index.html" target="_blank" rel="noopener noreferrer">CDC intensity guidance</a> explains the talk test; <a href="https://www.cdc.gov/healthy-weight-growth/physical-activity/index.html" target="_blank" rel="noopener noreferrer">CDC weight guidance</a> explains combining activity with dietary changes. The two-session progression rule and easier Friday are practical coaching choices, not a trial-tested weight-loss prescription.</div>'+
         '<div class="cue"><strong>Rest days:</strong> weekends are open &mdash; walk, stretch, or fully recover.</div>'+
@@ -1294,6 +1342,17 @@
 
     if(action==="home"){ clearTimers(); show("home"); renderHome(); }
     else if(action==="randomwarmup"){ createWarmup();show('day');renderDay('R',0); }
+    else if(action==="variation"){
+      if(state.view!=="day" || state.dayWeek!=="B") return;
+      var index = parseInt(t.getAttribute("data-i"), 10);
+      var item = PROGRAM.B[state.dayIdx].ex[index];
+      if(!item || !item.options) return;
+      var alternative = item.options.find(function(option){ return option.id !== item.id; });
+      Object.assign(item, alternative);
+      store.set("loopbell.weekB." + item.baseId, item.id);
+      renderDay("B", state.dayIdx);
+      els.day.querySelector('[data-action="variation"][data-i="'+index+'"]').focus();
+    }
     else if(action==="outdoorwalkdone"){
       if(state.view!=='day' || !['A','B'].includes(state.dayWeek) || ![2,4].includes(state.dayIdx)) return;
       ensureAudio();

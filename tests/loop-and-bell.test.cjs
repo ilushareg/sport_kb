@@ -9,7 +9,7 @@ const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
 // A small DOM/timer harness exercises the actual inline application script.
 // This is not a browser layout or accessibility test.
-function loadApp({ reduced = false, date = '2026-10-05T09:00:00Z', random } = {}) {
+function loadApp({ reduced = false, date = '2026-10-05T09:00:00Z', random, storage } = {}) {
   let now = new Date(date).getTime(), id = 0;
   const intervals = new Map(), elements = new Map();
   class Element {
@@ -37,7 +37,7 @@ function loadApp({ reduced = false, date = '2026-10-05T09:00:00Z', random } = {}
   }
   const context = vm.createContext({
     document, window: { matchMedia: () => ({ matches: reduced }) }, navigator: {},
-    localStorage: { getItem: () => 'false', setItem() {} }, Date: ClockDate,
+    localStorage: storage || { getItem: () => 'false', setItem() {} }, Date: ClockDate,
     performance: { now: () => now },
     setInterval(fn) { const n = ++id; intervals.set(n, fn); return n; },
     clearInterval(n) { intervals.delete(n); },
@@ -58,7 +58,7 @@ function loadApp({ reduced = false, date = '2026-10-05T09:00:00Z', random } = {}
 
 test('all exercises have complete instructions and valid illustration references', () => {
   const { app } = loadApp();
-  assert.equal(Object.keys(app.EX).length, 46);
+  assert.equal(Object.keys(app.EX).length, 48);
   for (const [id, meta] of Object.entries(app.EX)) {
     for (const field of ['cue', 'setup', 'move', 'breathe', 'avoid', 'easier']) assert.ok(meta[field]?.length > 15, `${id}: ${field}`);
     const image = app.artFor(meta.illus);
@@ -184,7 +184,7 @@ test('every exercise preview contains coaching, labeled checkpoints, and working
   app.createWarmup();
   app.PROGRAM.R[0].ex = Object.keys(app.EX).map(id => ({ id, sets: 1, type: 'time', target: '60s', dur: 60, rest: 15 }));
   app.renderDay('R', 0);
-  for (let i = 0; i < 46; i++) {
+  for (let i = 0; i < Object.keys(app.EX).length; i++) {
     app.openPreview(i);
     const markup = app.els.modalRoot.innerHTML;
     for (const label of ['Start', 'Move', 'Breathe', 'Avoid', 'Make it easier', 'Key positions']) assert.ok(markup.includes(label), label);
@@ -242,7 +242,7 @@ test('both weeks keep squat volume and Friday recovery without mandatory interva
   const { app } = loadApp();
   for (const week of ['A', 'B']) {
     for (const idx of [1, 3]) {
-      assert.equal(app.PROGRAM[week][idx].ex[0].sets, 2);
+      assert.equal(app.PROGRAM[week][idx].ex.find(item => item.id === 'boxsquat').sets, 2);
       app.renderDay(week, idx);
       assert.doesNotMatch(app.els.day.innerHTML, /data-action="squatsets"/);
     }
@@ -251,6 +251,55 @@ test('both weeks keep squat volume and Friday recovery without mandatory interva
     app.renderDay(week, 4);
     assert.match(app.els.day.innerHTML, /Recovery day/);
   }
+});
+
+test('strength days start with clean pull-ups and explosive swings in both weeks', () => {
+  const { app } = loadApp();
+  for (const week of ['A', 'B']) {
+    const monday = app.PROGRAM[week][0].ex;
+    assert.deepEqual(Array.from(monday, item => item.id), ['pullup', 'pushup', 'row', 'press']);
+    assert.equal(monday[0].rest, 150);
+    assert.equal(monday[0].sets, 3);
+    assert.equal(monday[0].target, '4–5 clean reps');
+    app.startSession(week, 0);
+    assert.match(app.els.session.innerHTML, /Start with 4 clean reps/);
+    app.exitSession();
+    const thursday = app.PROGRAM[week][3].ex;
+    assert.deepEqual(Array.from(thursday, item => item.id), ['swing', 'boxsquat', 'floorpress', 'row']);
+    assert.equal(thursday[0].sets, 3);
+    assert.equal(thursday[0].target, '10 crisp swings');
+    assert.equal(thursday[0].rest, 90);
+  }
+  assert.doesNotMatch(app.EX.boxsquat.move, /3 sets/);
+});
+
+test('Week B swaps carry through previews, walking shortcuts and future sessions', () => {
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
+  const env = loadApp({ storage }), { app } = env;
+  env.action('openday', { 'data-week': 'B', 'data-idx': '1' });
+  assert.deepEqual(Array.from(app.PROGRAM.B[1].ex, item => item.id), ['boxsquat', 'deadlift', 'hipthrust', 'calfraisesl']);
+  assert.doesNotMatch(app.els.day.innerHTML, /assets\/exercises/);
+  for (const [index, id] of [[1, 'staggered'], [2, 'glutemarch'], [3, 'calfraise']]) {
+    env.action('variation', { 'data-i': String(index) });
+    app.openPreview(index);
+    assert.ok(app.els.modalRoot.innerHTML.includes(app.EX[id].name));
+    assert.doesNotMatch(app.els.modalRoot.innerHTML, /assets\/exercises/);
+    app.closePreview();
+    assert.ok(app.buildSteps('B', 1).some(step => step.id === id));
+  }
+  env.action('openday', { 'data-week': 'B', 'data-idx': '2' });
+  env.action('variation', { 'data-i': '1' });
+  env.action('outdoorwalkdone');
+  assert.equal(app.state.steps[app.state.stepPos].id, 'deadbugreach');
+  assert.match(app.els.session.innerHTML, /6–8 \/ side/);
+  const fresh = loadApp({ storage, date: '2026-12-22T09:00:00Z' });
+  fresh.action('startsession');
+  assert.equal(fresh.app.state.dayWeek, 'B');
+  assert.equal(fresh.app.state.steps[2].id, 'staggered');
+  assert.equal(fresh.app.PROGRAM.B[2].ex[1].id, 'deadbugreach');
+  assert.equal(fresh.app.PROGRAM.A[1].ex[1].id, 'deadlift');
+  assert.equal(fresh.app.PROGRAM.A[2].ex[1].id, 'deadbug');
 });
 
 module.exports = { loadApp };
